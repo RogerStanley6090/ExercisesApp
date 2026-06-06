@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  FILE: app/src/main/AndroidManifest.xml
+  REPLACE the entire contents of AndroidManifest.xml with this
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Required for internet access (Firebase + API calls) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="ExercisesApp"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MaterialComponents.Light.DarkActionBar">
+
+        <!-- Home screen - this is the launcher (opens first) -->
+        <activity
+            android:name=".HomeActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Part A: Firebase screens -->
+        <activity android:name=".firebase.StudentListActivity" android:exported="false"/>
+        <activity android:name=".firebase.AddEditStudentActivity" android:exported="false"/>
+
+        <!-- Part B: API screen -->
+        <activity android:name=".api.PostsActivity" android:exported="false"/>
+
+    </application>
+
+</manifest>
